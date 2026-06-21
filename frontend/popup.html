@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            width: 300px;
+            padding: 15px;
+            font-family: system-ui, sans-serif;
+        }
+
+        h4 {
+            margin-top: 0;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        #btn-proses {
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        #btn-proses:disabled {
+            background: #ccc;
+        }
+
+        #status {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        /* Gaya untuk tombol data dinamis */
+        .data-btn {
+            display: block;
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 8px;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            cursor: pointer;
+            text-align: left;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        .data-btn:hover {
+            background-color: #e2e6ea;
+            border-color: #dae0e5;
+        }
+
+        .data-label {
+            font-weight: bold;
+            display: block;
+            font-size: 10px;
+            color: #6c757d;
+            text-transform: uppercase;
+        }
+
+        #info-file {
+            font-size: 11px;
+            color: #495057;
+            text-align: center;
+            margin-bottom: 8px;
+            display: none;
+        }
+
+        #btn-hapus {
+            padding: 6px 14px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-bottom: 5px;
+        }
+
+        #btn-hapus:hover {
+            background: #c82333;
+        }
+    </style>
+</head>
+
+<body>
+    <h4>Ekstraktor Notaris AI</h4>
+
+    <div class="input-group">
+        <input type="file" id="pdf-upload" accept="application/pdf" style="width: 100%; font-size: 12px;">
+    </div>
+    <button id="btn-proses">Ekstrak Data</button>
+
+    <div id="status"></div>
+    <div id="info-file"></div>
+
+    <div style="text-align: center;">
+        <button id="btn-hapus" style="display: none;">🗑️ Hapus Data Tersimpan</button>
+    </div>
+
+    <hr>
+
+    <div id="hasil-container"></div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>
