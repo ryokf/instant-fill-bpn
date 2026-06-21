@@ -4,12 +4,26 @@
     "version": "1.0",
     "description": "Prototipe klik-untuk-mengisi form",
     "action": {
-        "default_popup": "popup.html"
+        "default_title": "Buka Ekstraktor Notaris"
+    },
+    "background": {
+        "service_worker": "background.js"
     },
     "permissions": [
         "activeTab",
         "scripting",
         "storage"
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "sidepanel.html",
+                "popup.js"
+            ],
+            "matches": [
+                "<all_urls>"
+            ]
+        }
     ],
     "content_scripts": [
         {

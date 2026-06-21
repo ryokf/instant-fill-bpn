@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            margin: 0;
+            padding: 15px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        h4 {
+            margin-top: 0;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* ===== Tombol Utama ===== */
+        #btn-proses {
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        #btn-proses:disabled {
+            background: #ccc;
+        }
+
+        #status {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        /* ===== Tombol Data Dinamis ===== */
+        .data-btn {
+            display: block;
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 8px;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            cursor: pointer;
+            text-align: left;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        .data-btn:hover {
+            background-color: #e2e6ea;
+            border-color: #dae0e5;
+        }
+
+        .data-label {
+            font-weight: bold;
+            display: block;
+            font-size: 10px;
+            color: #6c757d;
+            text-transform: uppercase;
+        }
+
+        #info-file {
+            font-size: 11px;
+            color: #495057;
+            text-align: center;
+            margin-bottom: 8px;
+            display: none;
+        }
+
+        #btn-hapus {
+            padding: 6px 14px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-bottom: 5px;
+        }
+
+        #btn-hapus:hover {
+            background: #c82333;
+        }
+
+        /* ===== Gaya untuk Input Data Hasil Ekstraksi yang Bisa Diedit ===== */
+        .field-container {
+            margin-bottom: 10px;
+            background: #ffffff;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 8px 10px;
+        }
+        
+        .field-container:focus-within {
+            border-color: #80bdff;
+            box-shadow: 0 0 0 0.2rem rgba(0,123,255,.15);
+        }
+        
+        .field-row {
+            display: flex;
+            gap: 6px;
+            margin-top: 4px;
+        }
+        
+        .field-input {
+            flex-grow: 1;
+            padding: 6px 8px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 13px;
+            background: #ffffff;
+            font-family: inherit;
+            color: #495057;
+        }
+        
+        .field-input:focus {
+            outline: none;
+            border-color: #80bdff;
+        }
+        
+        .field-btn {
+            padding: 6px 12px;
+            background-color: #28a745;
+            color: white;
+            border: 1px solid #28a745;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+            min-width: 50px;
+        }
+        
+        .field-btn:hover {
+            background-color: #218838;
+            border-color: #1e7e34;
+        }
+
+        /* ===== Tombol Toggle Log ===== */
+        #btn-toggle-log {
+            display: none;
+            width: 100%;
+            padding: 8px;
+            margin-top: 8px;
+            background: #343a40;
+            color: #adb5bd;
+            border: 1px solid #495057;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            text-align: center;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        #btn-toggle-log:hover {
+            background: #495057;
+            color: #f8f9fa;
+        }
+
+        #btn-toggle-log.active {
+            background: #212529;
+            color: #00d084;
+            border-color: #00d084;
+        }
+
+        /* ===== Panel Log ===== */
+        #log-panel {
+            display: none;
+            margin-top: 10px;
+            background: #1e1e2e;
+            border: 1px solid #313244;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        #log-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            background: #181825;
+            border-bottom: 1px solid #313244;
+        }
+
+        #log-header span {
+            font-size: 11px;
+            font-weight: bold;
+            color: #cdd6f4;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        #btn-clear-log {
+            background: none;
+            border: none;
+            color: #6c7086;
+            font-size: 11px;
+            cursor: pointer;
+            padding: 2px 6px;
+        }
+
+        #btn-clear-log:hover {
+            color: #f38ba8;
+        }
+
+        #log-content {
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 10px 12px;
+            font-family: "SF Mono", "Fira Code", "Cascadia Code", "Consolas", monospace;
+            font-size: 11px;
+            line-height: 1.6;
+            color: #cdd6f4;
+        }
+
+        #log-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        #log-content::-webkit-scrollbar-track {
+            background: #1e1e2e;
+        }
+
+        #log-content::-webkit-scrollbar-thumb {
+            background: #45475a;
+            border-radius: 3px;
+        }
+
+        .log-entry {
+            margin-bottom: 2px;
+            padding: 2px 0;
+            word-wrap: break-word;
+        }
+
+        .log-entry .timestamp {
+            color: #6c7086;
+            margin-right: 6px;
+        }
+
+        .log-entry.error {
+            color: #f38ba8;
+        }
+
+        .log-entry.warning {
+            color: #fab387;
+        }
+
+        .log-entry.success {
+            color: #a6e3a1;
+        }
+
+        /* ===== Panel Thinking Ollama ===== */
+        #thinking-panel {
+            display: none;
+            margin-top: 6px;
+            background: #11111b;
+            border: 1px solid #313244;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        #thinking-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 12px;
+            background: #181825;
+            border-bottom: 1px solid #313244;
+        }
+
+        #thinking-header span {
+            font-size: 11px;
+            font-weight: bold;
+            color: #89b4fa;
+            letter-spacing: 0.3px;
+        }
+
+        #thinking-content {
+            max-height: 200px;
+            overflow-y: auto;
+            padding: 10px 12px;
+            font-family: "SF Mono", "Fira Code", "Cascadia Code", "Consolas", monospace;
+            font-size: 11px;
+            line-height: 1.5;
+            color: #a6adc8;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        #thinking-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        #thinking-content::-webkit-scrollbar-track {
+            background: #11111b;
+        }
+
+        #thinking-content::-webkit-scrollbar-thumb {
+            background: #45475a;
+            border-radius: 3px;
+        }
+
+        /* ===== Spinner animasi ===== */
+        .spinner {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border: 2px solid #6c7086;
+            border-top-color: #89b4fa;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+
+<body>
+    <h4>Ekstraktor Notaris AI</h4>
+
+    <div class="input-group">
+        <input type="file" id="pdf-upload" accept="application/pdf" style="width: 100%; font-size: 12px;">
+    </div>
+    <button id="btn-proses">Ekstrak Data</button>
+
+    <div id="status"></div>
+    <div id="info-file"></div>
+
+    <div style="text-align: center;">
+        <button id="btn-hapus" style="display: none;">🗑️ Hapus Data Tersimpan</button>
+    </div>
+
+    <!-- Tombol Toggle Log -->
+    <button id="btn-toggle-log">📋 Tampilkan Log Proses</button>
+
+    <!-- Panel Log Proses -->
+    <div id="log-panel">
+        <div id="log-header">
+            <span>📋 Log Proses</span>
+            <button id="btn-clear-log">Bersihkan</button>
+        </div>
+        <div id="log-content"></div>
+
+        <!-- Sub-panel: Output Berpikir Ollama -->
+        <div id="thinking-panel">
+            <div id="thinking-header">
+                <span>🧠 Output Ollama</span>
+                <span id="thinking-status"></span>
+            </div>
+            <div id="thinking-content"></div>
+        </div>
+    </div>
+
+    <hr>
+
+    <div id="hasil-container"></div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>
